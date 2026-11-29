@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {samples,buildHandoff} from './workflow.mjs';
+assert.equal(buildHandoff(samples.routine).status,'Needs details');
+assert.match(buildHandoff(samples.routine).draft,/No appointment or price/);
+assert.equal(buildHandoff(samples.incomplete).draft,null);
+assert.equal(buildHandoff(samples.duplicate).status,'Review duplicate');
+assert.equal(buildHandoff(samples.duplicate).draft,null);
+assert.equal(buildHandoff(samples.urgent).status,'Urgent human review');
+assert.equal(buildHandoff(samples.urgent).draft,null);
+for(const request of Object.values(samples))assert.equal(buildHandoff(request).sent,false);
+console.log('11 enquiry handoff checks passed');

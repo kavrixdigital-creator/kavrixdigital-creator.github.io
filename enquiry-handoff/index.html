@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Enquiry Handoff Demo | Kavrix Digital</title>
+  <meta name="description" content="A fictional, browser-only demonstration of consent-aware service enquiry review and human handoff.">
+  <style>
+    :root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#070c16;color:#f1f6ff}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:36px 20px 80px}a{color:#8ecbff}h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:15px 0}h2{font-size:21px;margin:0 0 18px}.eyebrow{color:#81bfff;font-size:12px;letter-spacing:.15em;text-transform:uppercase}.intro{max-width:700px;color:#b8c5d9}.notice{padding:14px 17px;margin:24px 0;background:#10243d;border-left:4px solid #57baff;border-radius:7px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}button{padding:12px 16px;border:1px solid #568cc8;background:#142b49;color:#fff;border-radius:9px;font:inherit;cursor:pointer}button:hover,button[aria-pressed="true"]{background:#2865a4}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9fe0ff;outline-offset:3px}.card{background:#101928;border:1px solid #324a67;border-radius:16px;padding:25px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.label{font-size:12px;color:#9eb9d6;text-transform:uppercase;letter-spacing:.08em}.value{margin:4px 0 0}.wide{grid-column:1/-1}label{display:flex;gap:10px;align-items:start;margin:20px 0 8px}input{margin-top:6px;accent-color:#59afff}.draft{white-space:pre-wrap;padding:17px;background:#0a2136;border-radius:10px;border:1px solid #315d80}.muted{color:#a9b8ca}.footer{margin-top:35px;font-size:14px;color:#a9b8ca}@media(max-width:570px){.grid{grid-template-columns:1fr}.card{padding:18px}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="https://kavrixdigital-creator.github.io/">← Founder portfolio</a>
+  <p class="eyebrow">Kavrix Digital · Interactive concept</p>
+  <h1>Service enquiry handoff</h1>
+  <p class="intro">Try four fictional requests. See how a staff member could review a new enquiry, spot missing information and decide the next step.</p>
+  <p class="notice"><strong>Simulation only.</strong> This page runs entirely in your browser. It does not connect to WhatsApp, collect customer data, send messages, book jobs or quote prices.</p>
+  <h2>Choose a sample request</h2>
+  <div class="choices" role="group" aria-label="Fictional request scenarios">
+    <button type="button" data-sample="routine" aria-pressed="true">Routine clean</button>
+    <button type="button" data-sample="incomplete" aria-pressed="false">Missing details</button>
+    <button type="button" data-sample="duplicate" aria-pressed="false">Duplicate</button>
+    <button type="button" data-sample="urgent" aria-pressed="false">Urgent HVAC</button>
+  </div>
+  <section class="card" aria-labelledby="record-title" aria-live="polite">
+    <h2 id="record-title">Staff review card</h2>
+    <div class="grid">
+      <div><span class="label">Reference</span><p class="value" id="id"></p></div>
+      <div><span class="label">Status</span><p class="value" id="status"></p></div>
+      <div><span class="label">Fictional contact</span><p class="value" id="name"></p></div>
+      <div><span class="label">Source</span><p class="value" id="channel"></p></div>
+      <div><span class="label">Service</span><p class="value" id="service"></p></div>
+      <div><span class="label">Area</span><p class="value" id="area"></p></div>
+      <div><span class="label">Follow-up consent</span><p class="value" id="consent"></p></div>
+      <div><span class="label">Missing information</span><p class="value" id="missing"></p></div>
+      <div class="wide"><span class="label">Human next action</span><p class="value" id="nextAction"></p></div>
+    </div>
+    <h2 style="margin-top:28px">Message for staff review</h2>
+    <p id="draft" class="draft"></p>
+    <label><input type="checkbox" id="approved"> Staff has reviewed this sample draft</label>
+    <p id="approval" class="muted">Nothing is sent from this demo.</p>
+  </section>
+  <p class="footer">A real deployment needs the client's approval, owned accounts, explicit opt-in, secure storage and an end-to-end test. <a href="mailto:kavrixdigital@gmail.com">Discuss a pilot</a>.</p>
+</main>
+<script type="module">
+  import {samples, buildHandoff} from './workflow.mjs';
+  const fields=['id','status','name','channel','service','area','consent','missing','nextAction'];
+  const approved=document.querySelector('#approved');
+  function render(key){
+    const record=buildHandoff(samples[key]);
+    for(const field of fields){document.getElementById(field).textContent=field==='consent'?(record.consent?'Yes, in this fictional sample':'No'):field==='missing'?(record.missing.join(', ')||'None'):record[field]}
+    document.querySelector('#draft').textContent=record.draft||'No draft prepared. Staff must first review consent, urgency or the duplicate record.';
+    approved.checked=false;approved.disabled=!record.draft;
+    document.querySelector('#approval').textContent='Nothing is sent from this demo.';
+    document.querySelectorAll('[data-sample]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sample===key)));
+  }
+  document.querySelectorAll('[data-sample]').forEach(button=>button.addEventListener('click',()=>render(button.dataset.sample)));
+  approved.addEventListener('change',()=>{document.querySelector('#approval').textContent=approved.checked?'Reviewed for demonstration only. No message was sent.':'Nothing is sent from this demo.'});
+  render('routine');
+</script>
+</body>
+</html>

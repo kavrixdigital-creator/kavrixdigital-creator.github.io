@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kavrixdigital-creator.github.io/sitemap.xml

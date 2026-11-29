@@ -2,6 +2,8 @@
 
 [Visit the live portfolio](https://kavrixdigital-creator.github.io/) of Abdullah Khurram, founder of Kavrix Digital.
 
+[Read Abdullah's founder profile](FOUNDER_PROFILE.md).
+
 The site showcases website and e-commerce work, interactive concept demos, and AI-assisted customer enquiry workflow prototypes. Concept demos are simulated and do not claim production integrations.
 
 ## Open-source projects

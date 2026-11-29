@@ -12,6 +12,10 @@ export function messagesFrom(body) {
   return (body.entry ?? []).flatMap(e => (e.changes ?? []).flatMap(c => c.value?.messages ?? []));
 }
 
+export function statusesFrom(body) {
+  return (body.entry ?? []).flatMap(e => (e.changes ?? []).flatMap(c => c.value?.statuses ?? []));
+}
+
 export function createHandler(config, send = globalThis.fetch) {
   const seen = new Set();
   return async (req, res) => {
@@ -39,6 +43,17 @@ export function createHandler(config, send = globalThis.fetch) {
     let body;
     try { body = JSON.parse(raw.toString('utf8')); }
     catch { res.writeHead(400).end(); return; }
+    // Match the outgoing test message ID before treating a status as evidence of delivery.
+    if (config.outboundTestId) {
+      for (const status of statusesFrom(body)) {
+        if (status.id === config.outboundTestId &&
+          ['sent', 'delivered', 'read', 'failed'].includes(status.status)) {
+          console.log(JSON.stringify({ event: 'test_delivery_status',
+            message_id: status.id, status: status.status,
+            timestamp: status.timestamp ?? null }));
+        }
+      }
+    }
     // Only a user-initiated message from the explicitly approved test number can trigger one reply.
     const candidates = messagesFrom(body).filter(m =>
       m.from === config.allowedWaId && m.type === 'text' &&
@@ -68,6 +83,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     token: process.env.META_TOKEN, phoneNumberId: process.env.META_PHONE_NUMBER_ID,
     graphVersion: process.env.GRAPH_VERSION, allowedWaId: process.env.ALLOWED_TEST_WA_ID,
     autoReply: process.env.AUTO_REPLY === 'true',
+    outboundTestId: process.env.OUTBOUND_TEST_MESSAGE_ID,
   };
   if (![config.verifyToken, config.appSecret, config.token, config.phoneNumberId,
     config.graphVersion, config.allowedWaId].every(Boolean) ||

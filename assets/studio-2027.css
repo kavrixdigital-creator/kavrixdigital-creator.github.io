@@ -61,3 +61,6 @@ body{background:radial-gradient(ellipse at top right,#132544 0,transparent 36rem
 @media(prefers-reduced-motion:reduce){.studio-path,.card .visual img{transition:none}.studio-path:hover,.studio-path:focus-visible,.card:hover .visual img{transform:none}}
 .motion-paused .studio-path,.motion-paused .card .visual img{transition:none!important}
 .motion-paused .studio-path:hover,.motion-paused .card:hover .visual img{transform:none!important}
+/* Media dimensions remain stable while the player scales to its container. */
+.signature-screen video{height:auto;max-height:none;aspect-ratio:16/9}
+@media(min-width:881px){.hero-art .code{width:205px;left:-7%}}

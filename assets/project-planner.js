@@ -16,6 +16,6 @@ function buildBrief(type,stage,goal){
 if(typeof module!=='undefined')module.exports={buildBrief,scopeData,stageData,goalData};
 if(typeof document!=='undefined'){
  const form=document.querySelector('#planner'),brief=document.querySelector('#brief'),status=document.querySelector('#planner-status'),copy=document.querySelector('#copy');
- form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);brief.value=buildBrief(data.get('type'),data.get('stage'),data.get('goal'));copy.disabled=false;status.textContent='Draft ready. Review and copy it yourself; nothing was submitted.';brief.focus()});
+ form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);brief.value=buildBrief(data.get('type'),data.get('stage'),data.get('goal'));copy.disabled=false;status.textContent='Draft ready. Review and copy it yourself; nothing was submitted.';brief.focus();brief.setSelectionRange(0,0);brief.scrollTop=0});
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(brief.value);status.textContent='Brief copied.'}catch{brief.focus();brief.select();status.textContent='Clipboard unavailable. Copy the selected text manually.'}});
 }

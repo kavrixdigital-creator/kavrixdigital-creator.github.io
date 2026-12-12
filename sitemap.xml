@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://kavrixdigital-creator.github.io/</loc></url>
+  <url>
+    <loc>https://kavrixdigital-creator.github.io/showreel/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kavrixdigital-creator.github.io/assets/motion/showreel-v2.webp</video:thumbnail_loc>
+      <video:title>Kavrix Digital — Design. Technology. Possibility.</video:title>
+      <video:description>Original 34-second studio film illustrating responsive websites, e-commerce, search optimisation and human-reviewed AI enquiry workflows. Scenes are simulations.</video:description>
+      <video:content_loc>https://kavrixdigital-creator.github.io/assets/motion/showreel-v2.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-12-12T21:11:18Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://kavrixdigital-creator.github.io/motion/</loc></url>
+  <url><loc>https://kavrixdigital-creator.github.io/project-planner/</loc></url>
 </urlset>

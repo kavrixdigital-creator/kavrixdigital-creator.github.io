@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Explicitly allow retrieval for ChatGPT Search; existing all-crawler access retained.
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://kavrixdigital-creator.github.io/sitemap.xml

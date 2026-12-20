@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" preserveAspectRatio="none" fill="none">
+<defs>
+<linearGradient id="beam" x1="145" y1="580" x2="868" y2="35" gradientUnits="userSpaceOnUse">
+<stop stop-color="#064eff" stop-opacity="0"/><stop offset=".24" stop-color="#196aff"/><stop offset=".52" stop-color="#8af9ff"/><stop offset=".84" stop-color="#38bfff"/><stop offset="1" stop-color="#4dabff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="glass" x2=".58" y2="1"><stop stop-color="#7afaff"/><stop offset=".43" stop-color="#279aff"/><stop offset=".79" stop-color="#1e49ee" stop-opacity=".3"/><stop offset="1" stop-color="#133af5" stop-opacity="0"/></linearGradient>
+<linearGradient id="shade" x2=".78" y2=".55"><stop stop-color="#0b2d77" stop-opacity="0"/><stop offset=".57" stop-color="#0073ff"/><stop offset="1" stop-color="#80ebff"/></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17"/></filter>
+<path id="wave" d="M50 716 Q275 285 932 -38"/>
+</defs>
+<use href="#wave" stroke="url(#beam)" filter="url(#soft)" stroke-width="30"/>
+<path d="M50 716 Q275 285 932 -38 L1020 -36 Q430 328 224 703Z" fill="url(#glass)" opacity=".85"/>
+<use href="#wave" stroke="url(#beam)" stroke-width="2.5"/>
+<use href="#wave" transform="translate(-46 3)" stroke="url(#beam)" opacity=".54"/>
+<use href="#wave" transform="translate(-74 0)" stroke="url(#beam)" opacity=".28"/>
+<path d="M547 695 Q995 447 1090 -130 L1170 430 813 772Z" fill="url(#shade)" opacity=".65"/>
+<path d="M547 695 Q995 447 1090 -130" stroke="#60dfff" stroke-width="4" filter="url(#soft)"/>
+<path d="M547 695 Q995 447 1090 -130" stroke="#9beaff" opacity=".7"/>
+<path d="M500 680 Q930 405 1050 -100 M402 690 Q895 364 1012 -108" stroke="url(#beam)" opacity=".55"/>
+</svg>

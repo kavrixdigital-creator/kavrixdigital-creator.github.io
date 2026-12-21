@@ -37,7 +37,7 @@
    document.querySelector('#count').textContent=projects.filter(p=>!p.hidden).length+' projects shown';
  });
  // Legacy bookmarks lead to the closest retained section.
- const aliases={showreel:'founder','film-title':'founder','signature-film':'founder','motion-toggle':'founder'};
+ const aliases={'film-title':'founder','signature-film':'founder','motion-toggle':'founder'};
  function resolve(){
    const key=location.hash.slice(1);
    if(Object.prototype.hasOwnProperty.call(aliases,key)) document.getElementById(aliases[key]).scrollIntoView();

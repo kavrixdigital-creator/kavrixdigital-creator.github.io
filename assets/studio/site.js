@@ -40,7 +40,7 @@
  const aliases={showreel:'founder','film-title':'founder','signature-film':'founder','motion-toggle':'founder'};
  function resolve(){
    const key=location.hash.slice(1);
-   if(Object.hasOwn(aliases,key)) document.getElementById(aliases[key]).scrollIntoView();
+   if(Object.prototype.hasOwnProperty.call(aliases,key)) document.getElementById(aliases[key]).scrollIntoView();
  }
  window.addEventListener('hashchange',resolve);resolve();
  const hero=document.querySelector('.hero'),light=document.querySelector('.light');

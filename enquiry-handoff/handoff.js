@@ -34,6 +34,6 @@ function buildHandoff(request) {
   document.querySelectorAll('[data-sample]').forEach(button=>button.addEventListener('click',()=>render(button.dataset.sample)));
   approved.addEventListener('change',()=>{document.querySelector('#approval').textContent=approved.checked?'Reviewed for demonstration only. No message was sent.':'Nothing is sent from this demo.'});
   const sample=new URLSearchParams(location.search).get('sample');
-  render(Object.hasOwn(samples,sample)?sample:'routine');
+  render(Object.prototype.hasOwnProperty.call(samples,sample)?sample:'routine');
 
 })();

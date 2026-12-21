@@ -19,7 +19,7 @@ if(typeof module!=='undefined')module.exports={buildBrief,scopeData,stageData,go
 if(typeof document!=='undefined'){
  const form=document.querySelector('#planner'),brief=document.querySelector('#brief'),statusEl=document.querySelector('#planner-status'),copy=document.querySelector('#copy'),share=document.querySelector('#share');
  const initial=new URLSearchParams(location.search).get('type');
- if(initial && Object.hasOwn(scopeData,initial)) form.elements.type.value=initial;
+ if(initial && Object.prototype.hasOwnProperty.call(scopeData,initial)) form.elements.type.value=initial;
  function refreshShare(){
    const text=brief.value.trim();
    copy.disabled=share.hidden=!text;
